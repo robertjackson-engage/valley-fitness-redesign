@@ -1,0 +1,85 @@
+# ============================================================
+# Valley Fitness — Content Manager (Sveltia / Decap compatible)
+# Non-technical staff log in here to edit Blog, Events, Classes and Staff.
+# Saving commits to the repo; a GitHub Action rebuilds & republishes the site.
+# ------------------------------------------------------------
+backend:
+  name: github
+  repo: robertjackson-engage/valley-fitness-redesign   # <-- your repo
+  branch: main
+
+# Uploaded images go straight into the live image folder
+media_folder: "docs/assets/img"
+public_folder: "/assets/img"
+
+# Friendly editor settings
+site_url: https://robertjackson-engage.github.io/valley-fitness-redesign/
+display_url: https://robertjackson-engage.github.io/valley-fitness-redesign/
+publish_mode: simple
+
+collections:
+  # ---------------- BLOG ----------------
+  - name: blog
+    label: "Blog Posts"
+    label_singular: "Blog Post"
+    folder: "content/blog"
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}}  —  {{date}}"
+    sortable_fields: [date, title]
+    fields:
+      - { name: title, label: "Title", widget: string }
+      - { name: date, label: "Date", widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+      - { name: author, label: "Author", widget: string, default: "The Valley Fitness Team" }
+      - { name: image, label: "Cover Image", widget: image, required: false, hint: "Wide image works best (16:9)." }
+      - { name: excerpt, label: "Short Summary", widget: text, hint: "1–2 sentences shown on the blog index." }
+      - { name: featured, label: "Feature on blog top?", widget: boolean, default: false, required: false }
+      - { name: body, label: "Post Content", widget: markdown }
+
+  # ---------------- EVENTS / HAPPENINGS ----------------
+  - name: events
+    label: "Events & Happenings"
+    label_singular: "Event"
+    folder: "content/events"
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}}  —  {{date}}"
+    sortable_fields: [date, title]
+    fields:
+      - { name: title, label: "Event Name", widget: string }
+      - { name: date, label: "Date", widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+      - { name: club, label: "Category", widget: select, required: false, options: ["Fitness", "Aquatics", "Youth & Camps", "Spa", "Membership", "News"] }
+      - { name: image, label: "Thumbnail", widget: image, required: false }
+      - { name: link, label: "Link / Sign-up URL", widget: string, required: false, default: "/membership.html", hint: "Where the card goes when clicked (e.g. /swim-lessons.html or a full URL)." }
+      - { name: body, label: "Description", widget: text }
+
+  # ---------------- CLASSES ----------------
+  - name: classes
+    label: "Programs & Classes"
+    label_singular: "Program"
+    folder: "content/classes"
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}}  ({{category}})"
+    fields:
+      - { name: title, label: "Class Name", widget: string }
+      - { name: category, label: "Program Type", widget: select, options: ["Personal Training", "Small Group", "Group Fitness", "HYROX", "Aquatics", "Youth", "Camp", "Spa", "Other"] }
+      - { name: location, label: "Location", widget: string, required: false, default: "Valley Fitness" }
+      - { name: image, label: "Image", widget: image, required: false }
+      - { name: body, label: "Description", widget: text }
+
+  # ---------------- STAFF / TRAINERS ----------------
+  - name: staff
+    label: "Team & Coaches"
+    label_singular: "Team Member"
+    folder: "content/staff"
+    create: true
+    slug: "{{slug}}"
+    summary: "{{name}}  —  {{role}}"
+    fields:
+      - { name: name, label: "Name", widget: string }
+      - { name: role, label: "Role / Title", widget: string }
+      - { name: department, label: "Department", widget: select, required: false, options: ["Personal Training", "Group Fitness", "Aquatics", "Youth & KidsWorld", "Spa", "Front Desk"] }
+      - { name: specialties, label: "Specialties", widget: list, required: false, hint: "Add one per line." }
+      - { name: photo, label: "Photo", widget: image, required: false }
+      - { name: body, label: "Bio", widget: markdown, required: false }
